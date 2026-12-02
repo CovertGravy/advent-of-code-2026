@@ -35,6 +35,16 @@ A robot with program vvvvvv would travel a total distance of 35.
 However, the robot's actual program is much longer. Starting at a red waypoint, what distance would the program cause the robot to travel?
 */
 
+function getRearrangedProgram(original: string[]) {
+  let newProgram: string[] = [];
+  const maxOrder: string[] = ["r", "v", "b", "g", "y", "o"];
+  for (const o of maxOrder) {
+    const waypoints = original.filter((p) => p === o);
+    newProgram = [...newProgram, ...waypoints];
+  }
+  return newProgram;
+}
+
 export default function solution() {
   try {
     const waypointMap: Record<string, number> = {
@@ -47,11 +57,12 @@ export default function solution() {
     };
     const length = Object.values(waypointMap).length;
     const program = Array.from(fileContent.trim());
+    const rearrangedProgram = getRearrangedProgram(program);
     const initial = "r";
     let current = initial;
     let distance = 0;
 
-    for (const w of program) {
+    for (const w of rearrangedProgram) {
       let travel = 0;
       if (w !== current) {
         travel = waypointMap[w] - waypointMap[current];
